@@ -1,6 +1,6 @@
 # Reproduction Draft
 
-**Checkpoint:** [Date]  
+**Checkpoint:** December 3, 2026, by 11:59 PM Mountain Time  
 **Team:** Corbin Christiansen, Jun Kim, Eli Barnes  
 **Route:** B  
 **Date:** 12/03/2026
