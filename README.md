@@ -102,3 +102,49 @@ Supporting outputs: [baseline notebook](project_baseline.ipynb) and [submission 
 Both ensembles fit the training data substantially better than the held-out split: Gradient Boosting had a 7.91-point train/test gap, while Random Forest had a larger 13.95-point gap. This is evidence of variance and overfitting, especially for Random Forest. It also makes model choice less decisive than a single accuracy value suggests: the held-out test accuracies differ by only 0.56 percentage points.
 
 The gradient-boosted model is therefore not a clear winner despite improving training accuracy and beating the grid-search result. We will test regularization and simpler models next, using feature selection and methods such as limiting tree depth, adding minimum leaf requirements, or increasing regularization, while preserving the same folds and comparison structure.
+
+### Dec 3, 2026: Current takeaways and project gaps
+
+#### Current comparison and main takeaways
+
+For the current model comparison, we refer to the Random Forest as Pipeline 1 and Gradient Boosting as Pipeline 2. In `project_baseline.ipynb`, both models use the same ticket-based companion features, ticket group size, and preprocessing; the estimator is the main difference. This is a change from the original plan, which proposed comparing passenger-only features with companion features.
+
+On the notebook's single 80/20 split:
+
+| Model | Train accuracy | Held-out accuracy | Train/held-out gap |
+|---|---:|---:|---:|
+| Gradient Boosting | 91.71% | 83.80% | 7.91 percentage points |
+| Random Forest | 98.31% | 84.36% | 13.95 percentage points |
+
+Random Forest scored 0.56 percentage points higher on this split, while Gradient Boosting had the smaller train/held-out gap. The accuracy difference is small and comes from one split, so it is not enough to conclude that Random Forest is reliably better. Both models fit the training data better than the held-out data, especially Random Forest.
+
+The separate repeated-cross-validation run in `results/runs.csv` found 0.812 mean accuracy for the configured Random Forest and 0.787 for the sex-only reference. However, that runner's Pipeline 1 uses passenger features and Title, while the notebook comparison uses ticket companion features; these results use different evaluation designs and should not be combined as if they were one experiment. The CV run also found worse log loss for Random Forest than for the sex-only reference (0.801 vs. 0.517), indicating that its probability estimates need attention.
+
+#### Gaps to close
+
+- **Reproducible Gradient Boosting run:** The notebook trains Gradient Boosting, but the reusable `src/final_prj_for_stat486/run.py` runner currently has configs only for the sex-only reference and Random Forest. There is no Gradient Boosting config or runner command, and the runner does not currently apply the notebook's companion-feature workflow.
+- **Comparable validation:** The notebook reports a single 80/20 split (alongside grid-search CV), while the reusable runner uses repeated stratified 5-fold CV. Run both pipelines through the same documented validation design before making a strong model-performance claim.
+- **Kaggle evidence for both pipelines:** The README records a 0.78708 Kaggle score for the earlier Pipeline 1 run, but `results/runs.csv` has blank Kaggle-score fields. The notebook's upload cell submits `submissions/pipeline1.csv` and `submissions/sex_only.csv`, not a distinct Gradient Boosting output. Record the individual Kaggle result links, scores, submission files, and generating commands for both model pipelines; verify each submission was accepted and scored.
+- **Clarify the research question:** The notebook applies companion features to both estimators, so its RF-versus-GB comparison does not show whether companion information improves prediction. Either revise the project question to focus on comparing the two modeling approaches, or add a controlled comparison with and without companion features.
+- **Data and verification:** Add the planned data-source, access, and competition-rule notes in `data/README.md`. Add focused automated checks for the companion-feature behavior and the required Kaggle submission columns/IDs.
+
+#### Reproduction available now
+
+The committed environment is defined by `pyproject.toml` and `uv.lock` (Python 3.11 or newer). From the repository root, with `uv` installed and `data/train.csv` and `data/test.csv` available, create the project environment from the lock file:
+
+```powershell
+uv sync --locked
+```
+
+Run the supported sex-only reference and Random Forest pipeline:
+
+```powershell
+uv run python -m final_prj_for_stat486.run --config configs/sex_only.toml
+uv run python -m final_prj_for_stat486.run --config configs/pipeline1.toml
+```
+
+Each command invokes `main()` in `src/final_prj_for_stat486/run.py`. The runner reads the selected TOML config, loads or reuses the saved folds, calls `cross_validate()` to calculate fold metrics, fits the configured estimator on all training rows, and writes a submission CSV. It also writes per-fold scores under `results/fold_scores/` and appends the run details to `results/runs.csv`. The sex-only and Random Forest commands write `submissions/sex_only.csv` and `submissions/pipeline1.csv`, respectively. They generate local files; they do not upload them to Kaggle.
+
+To reproduce the notebook's model comparison, open `project_baseline.ipynb` in VS Code, select the project's `.venv` Python environment as its kernel, and run the cells from top to bottom. This executes the notebook's 80/20 split, grid search, Gradient Boosting and Random Forest fits, and metric displays. Kaggle credentials are only needed if running its Kaggle upload cell; that cell uploads the two filenames listed there, not a separate Gradient Boosting submission.
+
+These commands and notebook steps do not yet provide one reproducible CLI run for Gradient Boosting or a separate Gradient Boosting submission. Add and verify that run path before listing it as a reproducible pipeline.
