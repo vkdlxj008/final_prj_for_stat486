@@ -10,6 +10,8 @@ Replace the prompts with your team's account of the project. Use paragraphs, fig
 
 [What question interested your team? Why did it matter to you? What did you hope to learn or accomplish?]
 
+We chose this project because we wanted to get a more in depth experience of the ML pipeline. The Kaggle competition allowed us to take a problem from stat to finish and gave us freedom to make the decisions on how we were going to model the data. The Titanic dataset was a great choice because it was simple enough that it allowed us to focus on the ML aspects, but still give us a challenge.
+
 ## What we planned and what we did
 
 [Describe the main steps of the project in an order a reader can follow. What data did you obtain or create? What ML method or pipeline did you build and try? Explain the important choices and link to the relevant code, dataset documentation, or figures. For route A, describe the team-designed component; for B, describe both pipelines, the design change and its reason, and which submission each produced; for C, describe the dataset construction and quality checks.]
@@ -30,3 +32,4 @@ Replace the prompts with your team's account of the project. Use paragraphs, fig
 
 [Point readers to the repository README's setup and run instructions. Briefly describe each teammate's contributions. Credit datasets, code, papers, pretrained models, and material AI assistance that shaped the project.]
 Jun Kim - build the second pipeline, generate the synthetic data through Gaussian Copula. update some Readme and presentation (6 to 8)
+Corbin Christiansen - Built initial pipeline and data cleaning/set up. Created automatic Kaggle submitiion. Helped with README and presentation slides (1 to 5)
