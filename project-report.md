@@ -29,6 +29,8 @@ The supporting Gaussian-copula study found that adding leakage-safe same-ticket 
 
 [What did this project teach your team about the topic, the data, or ML practice? If you had more time, what would you investigate or improve next?]
 
+Creating synthetic data and how it can help us model and visualize data.
+
 ## Reproduction, contributions, and sources
 
 [Point readers to the repository README's setup and run instructions. Briefly describe each teammate's contributions. Credit datasets, code, papers, pretrained models, and material AI assistance that shaped the project.]
