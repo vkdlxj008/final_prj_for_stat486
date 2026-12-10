@@ -32,5 +32,7 @@ The supporting Gaussian-copula study found that adding leakage-safe same-ticket 
 ## Reproduction, contributions, and sources
 
 [Point readers to the repository README's setup and run instructions. Briefly describe each teammate's contributions. Credit datasets, code, papers, pretrained models, and material AI assistance that shaped the project.]
+
 Jun Kim - build the second pipeline, generate the synthetic data through Gaussian Copula. update some Readme and presentation (6 to 8)
+
 Corbin Christiansen - Built initial pipeline and data cleaning/set up. Created automatic Kaggle submitiion. Helped with README and presentation slides (1 to 5)
