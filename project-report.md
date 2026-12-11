@@ -1,4 +1,4 @@
-# Project Report: Titanic_Survival_Prediction
+# Titanic Survival Prediction: Travel Companions and Synthetic Data
 
 **Team:** Corbin Christiansen, Jun Kim, Eli Barnes  
 **Route:** B: Kaggle  
