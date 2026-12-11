@@ -1,10 +1,12 @@
-# final_prj_for_stat486
+# Titanic Survival Prediction: Travel Companions and Synthetic Data
 
 **Team:** Corbin Christiansen, Jun Kim, Eli Barnes  
 **Route:** B, Kaggle competition with two meaningfully different pipelines  
 **Plan:** [project_plan.md](project_plan.md)
 
 **Question:** Does knowing what happened to a passenger's travel companions improve Titanic survival prediction beyond the passenger's own characteristics?
+
+**Final report:** [report.md](report.md) ([PDF](report_overleaf.pdf))
 
 ## Checkpoint summaries
 
