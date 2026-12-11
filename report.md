@@ -16,8 +16,7 @@ Our question was: **does knowing what happened to a passenger's travel companion
 
 
 ## What we planned and what we did
-
-We planned to compare two pipelines: passenger features only (Pipeline 1) and passenger features plus ticket companion features (Pipeline 2). In the notebook, the comparison became Random Forest vs Gradient Boosting, with both using the companion features. After instructor feedback, we added a synthetic-data study. It asks whether a Gaussian-copula generator keeps the survival dependence among passengers on the same ticket.  
+We used Kaggle's Titanic data (891 labeled training passengers, 418 test passengers). We planned to compare two pipelines: passenger features only (Pipeline 1: class, sex, age, family counts, fare, port, and title) and the same features plus ticket companion features (Pipeline 2). The companion features are the survival rate of other passengers on the same ticket, computed from training labels only and excluding the passenger's own label, plus the number of known companions and the ticket group size. We evaluated with repeated stratified 5-fold cross-validation on fixed folds ([runner code](src/final_prj_for_stat486/)) and recorded accuracy and log loss. In the notebook, the comparison became Random Forest vs Gradient Boosting, with both using the companion features ([baseline notebook](project_baseline.ipynb)). After instructor feedback, we added a synthetic-data study ([notebook](synthetic_copula.ipynb)). It asks whether a Gaussian-copula generator keeps the survival dependence among passengers on the same ticket.   
 
 ## Challenges and decisions along the way
 
@@ -43,7 +42,9 @@ The supporting Gaussian-copula study found that adding leakage-safe same-ticket 
 
 ## What we learned and would do next
 
-Creating synthetic data and how it can help us model and visualize data.
+We learned that accuracy alone can hide problems: the Random Forest beat the sex-only reference on accuracy but had much worse log loss because it was overconfident. Companion features had to be built from training labels only, or they would leak the answer. Comparisons were only meaningful when both models used the same validation design. Building synthetic data showed us which structure a generator keeps and which it loses.
+
+Some questions remain uncertain. The Random Forest vs Gradient Boosting difference comes from one 80/20 split and is too small to call. We have no Kaggle score for a separate Gradient Boosting submission. The synthetic-data results depend on the Gaussian copula's assumptions, which miss the child-survival effect.  
 
 The Gaussian copula underestimated child survival (44–46% vs 57%). Its dependence is linear in the latent space, so it cannot represent a threshold effect like "children under 12 were prioritized," which also interacts with sex. Next, we would (1) add a derived variable that makes this relationship close to linear, such as a child indicator, before fitting the copula, or (2) fit separate copulas by subgroup (e.g., by sex and child status) and mix them. We would check whether the fix closes the child-survival gap without changing the within-Ticket results.  
 
